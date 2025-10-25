@@ -33,6 +33,8 @@ function loopyDoop() {
   // Loops thru the array
   for (var i = 0; i < valuesArray.length; i++) {
     // At the different array positions, calls on the correct function.
+    console.log("valuesArray[i]:", valuesArray[i]);
+    console.log("i:", i);
     switch (i) {
       case 0:
       case 2:

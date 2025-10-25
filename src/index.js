@@ -19,8 +19,8 @@ button.addEventListener("click", function (e) {
     loopyDoop();
     addSuffixes();
     // Reverses the array and joins the array values together into a single string.
-    valuesArray = valuesArray.reverse().join(" ");
-    display.innerText = valuesArray;
+    var finalValue = valuesArray.reverse().join(" ");
+    display.innerText = finalValue;
     if (display.innerText === "") {
         display.innerText = "zero";
     }
@@ -130,19 +130,19 @@ function teensDigits(index) {
     // Checks the previous array index value and changes it to the correct value.
     valuesArray[index - 1] = teensObj[valuesArray[index - 1]];
 }
-function extendedTensDigits(digit, position) {
+var tensObj = {
+    0: "",
+    2: "twenty",
+    3: "thirty",
+    4: "forty",
+    5: "fifty",
+    6: "sixty",
+    7: "seventy",
+    8: "eighty",
+    9: "ninety",
+};
+function extendedTensDigits(digit, index) {
     // 'Digit' is the input value
-    // 'Position' is the location in the array
-    var tensObj = {
-        0: "",
-        2: "twenty",
-        3: "thirty",
-        4: "forty",
-        5: "fifty",
-        6: "sixty",
-        7: "seventy",
-        8: "eighty",
-        9: "ninety",
-    };
-    valuesArray[position] = tensObj[digit];
+    // 'index' is the location in the array
+    valuesArray[index] = tensObj[digit];
 }

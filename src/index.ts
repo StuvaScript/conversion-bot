@@ -20,8 +20,8 @@ button.addEventListener("click", (e): void => {
   loopyDoop();
   addSuffixes();
   // Reverses the array and joins the array values together into a single string.
-  valuesArray = valuesArray.reverse().join(" ");
-  display.innerText = valuesArray;
+  let finalValue: string = valuesArray.reverse().join(" ");
+  display.innerText = finalValue;
   if (display.innerText === "") {
     display.innerText = "zero";
   }
@@ -120,7 +120,7 @@ const singlesObj = {
 //* Short hand
 type Digit = keyof typeof singlesObj;
 
-function singleDigits(digit: Digit | undefined, index: number) {
+function singleDigits(digit: Digit | undefined, index: number): void {
   if (!digit) return;
 
   // 'Digit' is the input value
@@ -129,7 +129,7 @@ function singleDigits(digit: Digit | undefined, index: number) {
   valuesArray[index] = singlesObj[digit];
 }
 
-function teensDigits(index) {
+function teensDigits(index: number): void {
   // 'index' is the location in the array
   // Removes the '1' from the array's current index.
   valuesArray[index] = "";
@@ -149,20 +149,22 @@ function teensDigits(index) {
   // Checks the previous array index value and changes it to the correct value.
   valuesArray[index - 1] = teensObj[valuesArray[index - 1]];
 }
+const tensObj = {
+  0: "",
+  2: "twenty",
+  3: "thirty",
+  4: "forty",
+  5: "fifty",
+  6: "sixty",
+  7: "seventy",
+  8: "eighty",
+  9: "ninety",
+} as const;
 
-function extendedTensDigits(digit, position) {
+type TensDigit = keyof typeof tensObj;
+
+function extendedTensDigits(digit: TensDigit, index: number): void {
   // 'Digit' is the input value
-  // 'Position' is the location in the array
-  const tensObj = {
-    0: "",
-    2: "twenty",
-    3: "thirty",
-    4: "forty",
-    5: "fifty",
-    6: "sixty",
-    7: "seventy",
-    8: "eighty",
-    9: "ninety",
-  };
-  valuesArray[position] = tensObj[digit];
+  // 'index' is the location in the array
+  valuesArray[index] = tensObj[digit];
 }
