@@ -1,11 +1,13 @@
 // ---- GLOBAL VARIABLES ----
 const button = document.querySelector("button");
 const input = document.querySelector("input");
-const display = document.querySelector(".display");
-let valuesArray;
+const display = document.querySelector<HTMLParagraphElement>(".display");
+let valuesArray: string[];
+
+if (!button || !input || !display) throw new Error("Missing elements");
 
 // ---- CONVERSION LOGIC ----
-button.addEventListener("click", (e) => {
+button.addEventListener("click", (e): void => {
   e.preventDefault();
   // Removes unnecessary zeros from the beginning of the input value.
   input.value = input.value.replace(/^0+/, "");
@@ -99,30 +101,40 @@ function addSuffixes() {
   }
 }
 
-function singleDigits(digit, position) {
+const singlesObj = {
+  "0": "",
+  "1": "one",
+  "2": "two",
+  "3": "three",
+  "4": "four",
+  "5": "five",
+  "6": "six",
+  "7": "seven",
+  "8": "eight",
+  "9": "nine",
+} as const;
+
+// type SinglesObj = typeof singlesObj; //* <-- Defines the new type as the same "typeof" object as the object you're pointing at (singlesObj in this case)
+// type Digit = keyof SinglesObj; //* <-- Makes a union type of only the keys of (keyof) the object type you're pointing at (SinglesObj in this case)
+
+//* Short hand
+type Digit = keyof typeof singlesObj;
+
+function singleDigits(digit: Digit | undefined, index: number) {
+  if (!digit) return;
+
   // 'Digit' is the input value
-  // 'Position' is the location in the array
-  singlesObj = {
-    0: "",
-    1: "one",
-    2: "two",
-    3: "three",
-    4: "four",
-    5: "five",
-    6: "six",
-    7: "seven",
-    8: "eight",
-    9: "nine",
-  };
-  valuesArray[position] = singlesObj[digit];
+  // 'Index' is the location in the array
+
+  valuesArray[index] = singlesObj[digit];
 }
 
-function teensDigits(position) {
-  // 'Position' is the location in the array
-  // Removes the '1' from the array's current position.
-  valuesArray[position] = "";
+function teensDigits(index) {
+  // 'index' is the location in the array
+  // Removes the '1' from the array's current index.
+  valuesArray[index] = "";
 
-  teensObj = {
+  const teensObj = {
     "": "ten",
     one: "eleven",
     two: "twelve",
@@ -134,14 +146,14 @@ function teensDigits(position) {
     eight: "eighteen",
     nine: "nineteen",
   };
-  // Checks the previous array position value and changes it to the correct value.
-  valuesArray[position - 1] = teensObj[valuesArray[position - 1]];
+  // Checks the previous array index value and changes it to the correct value.
+  valuesArray[index - 1] = teensObj[valuesArray[index - 1]];
 }
 
 function extendedTensDigits(digit, position) {
   // 'Digit' is the input value
   // 'Position' is the location in the array
-  tensObj = {
+  const tensObj = {
     0: "",
     2: "twenty",
     3: "thirty",
