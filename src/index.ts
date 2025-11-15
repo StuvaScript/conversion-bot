@@ -9,6 +9,7 @@ if (!button || !input || !display) throw new Error("Missing elements");
 // ---- CONVERSION LOGIC ----
 button.addEventListener("click", (e): void => {
   e.preventDefault();
+
   // Removes unnecessary zeros from the beginning of the input value.
   input.value = input.value.replace(/^0+/, "");
   // This limits the input value to the single billions.
@@ -32,6 +33,8 @@ function loopyDoop() {
   // Loops thru the array
   for (let i = 0; i < valuesArray.length; i++) {
     // At the different array positions, calls on the correct function.
+    if (!isDigit(valuesArray[i])) return;
+
     switch (i) {
       case 0:
       case 2:
@@ -120,6 +123,9 @@ const singlesObj = {
 //* Short hand
 type Digit = keyof typeof singlesObj;
 
+function isDigit(x: string | undefined): x is Digit {
+  return x !== undefined && x in singlesObj;
+}
 function singleDigits(digit: Digit | undefined, index: number): void {
   if (!digit) return;
 

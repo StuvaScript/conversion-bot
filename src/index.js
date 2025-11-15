@@ -8,6 +8,7 @@ if (!button || !input || !display)
 // ---- CONVERSION LOGIC ----
 button.addEventListener("click", function (e) {
     e.preventDefault();
+    console.log("howdy");
     // Removes unnecessary zeros from the beginning of the input value.
     input.value = input.value.replace(/^0+/, "");
     // This limits the input value to the single billions.
@@ -30,6 +31,8 @@ function loopyDoop() {
     // Loops thru the array
     for (var i = 0; i < valuesArray.length; i++) {
         // At the different array positions, calls on the correct function.
+        if (!isDigit(valuesArray[i]))
+            return;
         switch (i) {
             case 0:
             case 2:
@@ -104,6 +107,9 @@ var singlesObj = {
     "8": "eight",
     "9": "nine",
 };
+function isDigit(x) {
+    return x !== undefined && x in singlesObj;
+}
 function singleDigits(digit, index) {
     if (!digit)
         return;
